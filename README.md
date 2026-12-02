@@ -16,6 +16,31 @@ Plugs into **Claude Desktop, Antigravity IDE, Cursor, VS Code Copilot, Windsurf,
 
 ---
 
+## What This Tool Scans
+
+Nordic Aegis scans source code, SQL/Prisma schemas, `.env`/YAML/JSON/Terraform configs (`.py`, `.ts`, `.tsx`, `.js`, `.jsx`, `.sql`, `.prisma`, `.env`, `.yaml`, `.yml`, `.json`, `.tf`, `.md`, `.txt`, `.csv`, `.log`), and MCP manifests across **6 security & compliance domains**:
+
+1. **Nordic & EU Personal Data (GDPR Art. 4, 87 & IMY):**
+   * **Swedish *personnummer*** (`YYMMDD-XXXX` / `YYYYMMDD-XXXX`), ***samordningsnummer***, and ***organisationsnummer*** — all **Luhn-checksum & calendar validated** (zero random-number false positives).
+   * **Swedish IBANs** (`SE...`) and **personal email addresses**, with optional local reversible pseudonymization (`<PNR_1>`, `<EMAIL_1>`).
+2. **Hardcoded AI & Cloud Secrets (OWASP MCP01 / LLM02):**
+   * OpenAI keys (`sk-...`), Anthropic keys (`sk-ant-...`), GitHub tokens (`ghp_...`), AWS access keys (`AKIA...`), and Azure Storage connection strings.
+3. **Schrems II Cross-Border AI Transfers (GDPR Chapter V):**
+   * Detects calls to non-EU LLM endpoints (`api.openai.com`, `api.anthropic.com`, `generativelanguage.googleapis.com`, `api.cohere.ai`, `api.groq.com`, US cloud regions) when EU residency (`swedencentral`, `westeurope`, `eu-north-1`) is missing.
+4. **Vector DB GDPR Governance (GDPR Art. 5(1)(e) & Art. 17):**
+   * Audits `pgvector`, Chroma, Pinecone, Qdrant, and Weaviate schemas/code for missing `user_id`/`subject_id` ownership keys, missing `DELETE` / `ON DELETE CASCADE` erasure handlers, and missing TTL/retention policies.
+5. **MCP Server & Agentic AI Security (OWASP MCP Top 10):**
+   * **Toxic Agent Flows (`MCP06`):** Source → Sink capability graphs (e.g., database/filesystem read + Slack/HTTP/shell write in the same context).
+   * **Rug Pulls & Tool Shadowing (`MCP03`):** SHA-256 baseline pinning of MCP configs and tool definitions.
+   * **Supply Chain & Scope Creep (`MCP01`, `MCP02`, `MCP04`):** Unpinned `npx -y ...@latest` packages, plaintext secrets in `mcpServers.env`, and missing `additionalProperties: false` in tool schemas.
+6. **Indirect Prompt Injection (OWASP LLM01 / MCP06):**
+   * Hidden `<IMPORTANT>` / `<SYSTEM>` XML tag smuggling, markdown image data exfiltration, zero-width unicode steganography, and base64-encoded instruction smuggling.
+
+> [!NOTE]
+> Nordic Aegis focuses on **AI, MCP, and GDPR/Schrems II** risks. For general SAST (SQLi/XSS), dependency CVEs, or git-history secret scanning, pair it in CI with **Semgrep**, **OSV-Scanner**, or **Gitleaks**.
+
+---
+
 ## Architecture
 
 ![Nordic Aegis MCP Technical Architecture](docs/architecture.jpg)
