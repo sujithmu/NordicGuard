@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nordic-aegis-mcp"
+version = "0.1.0"
+description = "Platform-agnostic MCP Security & GDPR Auditor: Swedish PII (Luhn), Schrems II LLM transfer detection, pgvector Art. 17 erasure audits, and runtime Toxic Agent Flow / Rug-Pull detection."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+nordic-aegis-mcp = "nordic_aegis_mcp.server:main"
+aegis-audit = "nordic_aegis_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

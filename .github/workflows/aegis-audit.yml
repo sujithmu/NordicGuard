@@ -1,0 +1,25 @@
+name: Nordic Aegis Security & GDPR Audit
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Nordic Aegis MCP
+        run: pip install -e .
+
+      - name: Run Unit Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run Automated Self-Audit (non-example code)
+        run: aegis-audit src --fail-on-critical
